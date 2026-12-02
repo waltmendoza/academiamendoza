@@ -113,3 +113,6 @@ async function iniciar() {
 }
 
 iniciar();
+app.get('/', (req, res) => {
+  res.send('Servidor funcionando correctamente');
+});
