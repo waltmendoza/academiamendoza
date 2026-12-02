@@ -8,6 +8,13 @@ const PORT = process.env.PORT || 3000;
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
+// Pega estas líneas exactamente aquí:
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
 let pool;
 
 function createPool() {
@@ -113,18 +120,6 @@ async function iniciar() {
 }
 
 iniciar();
-
-const express = require('express');
-const path = require('path');
-const app = express();
-
-// 1. Sirve todos tus HTML, CSS e imágenes de la carpeta actual
-app.use(express.static(__dirname));
-
-// 2. Ruta principal para asegurar que cargue index.html
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
 
 // (Aquí deja el resto de tus rutas de login, base de datos, etc.)
 
